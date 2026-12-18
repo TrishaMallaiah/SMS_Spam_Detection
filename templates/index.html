@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMS Shield - Spam Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <h1>SMS Shield</h1>
+        <p class="subtitle">Intelligent SMS Spam Detection</p>
+
+        <form method="POST">
+            <label for="message">Enter your SMS message</label>
+
+            <textarea
+                id="message"
+                name="message"
+                placeholder="Type or paste your SMS here..."
+                required>{{ message }}</textarea>
+
+            <button type="submit">Check Message</button>
+        </form>
+
+        {% if result %}
+            <div class="result">
+                <h2>Prediction Result</h2>
+                <p class="{{ 'spam' if result == 'SPAM' else 'legitimate' }}">
+                    {{ result }}
+                </p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
